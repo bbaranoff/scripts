@@ -1,0 +1,15 @@
+Source: osmo-banc-scripts
+Section: misc
+Priority: optional
+Maintainer: bbaranoff <bastienbaranoff@hotmail.fr>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/bbaranoff/scripts
+Rules-Requires-Root: no
+
+Package: osmo-banc-scripts
+Architecture: all
+Depends: ${misc:Depends}, bash
+Description: Scripts of the GSM bench
+ The bench scripts (reproduction, fleet of mobiles, DSP modes, realtime kernel,
+ Magnetite C139) and the shell aliases (/etc/profile.d).
