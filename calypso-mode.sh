@@ -25,7 +25,9 @@
 #        /run/osmo-banc/calypso-mobile.{cmd,cwd,log}
 # -----------------------------------------------------------------------------
 set -uo pipefail
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# [2026-12-06] the GPRS templates are in the operator repository
+OPERATOR_ROOT="${OPERATOR_ROOT:-$(d="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)/operator"; [ -d "$d/configs" ] && echo "$d" || echo "${GSM_ROOT:-/opt/GSM}/operator")}"
 ETC="${OSMOCOM_CFG:-/etc/osmocom}"
 SOCK="${CALYPSO_L2_SOCK:-/tmp/osmocom_l2}"
 NETNS="${EGPRS_NETNS:-msgprs}"
@@ -79,7 +81,7 @@ vers_data() {
     [ "$n" -gt 0 ] && sleep 1
     ip netns list 2>/dev/null | grep -qw "$NETNS" || ip netns add "$NETNS"
     local cfg="$ETC/modem-gprs-dsp.cfg"
-    sed "s|layer2-socket .*|layer2-socket $SOCK|" "$HERE/configs/gprs/modem-gprs.cfg" > "$cfg"
+    sed "s|layer2-socket .*|layer2-socket $SOCK|" "$OPERATOR_ROOT/configs/gprs/modem-gprs.cfg" > "$cfg"
     if ! systemctl is-active --quiet "$U_MODEM"; then
         systemctl reset-failed "$U_MODEM" >/dev/null 2>&1 || true
         systemd-run --quiet --unit="$U_MODEM" --collect --slice=banc.slice -p KillMode=control-group -p Nice=-10 \

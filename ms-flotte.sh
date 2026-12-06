@@ -35,7 +35,7 @@
 # -----------------------------------------------------------------------------
 set -uo pipefail
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"   # [2026-12-06] the scripts repository
 ETC="${OSMOCOM_CFG:-/etc/osmocom}"
 RUNDIR="${FLOTTE_RUNDIR:-/run/osmo-flotte}"
 N_VPHY="${FLOTTE_VIRTPHY:-0}"
@@ -108,7 +108,7 @@ abonne() {   # abonne TYPE K
 cellule_virtuelle() {
     # BTS 2 in osmo-bsc.cfg and the osmo-bts-virtual config: done by
     # egprs-dsp.sh (check = preflight + configs, starts nothing).
-    bash "$HERE/scripts/egprs-dsp.sh" check >/dev/null 2>&1 || true
+    bash "$HERE/egprs-dsp.sh" check >/dev/null 2>&1 || true
     grep -q '^ bts 2$' "$ETC/osmo-bsc.cfg" 2>/dev/null || { ko "BTS 2 absente de $ETC/osmo-bsc.cfg (scripts/egprs-dsp.sh check)"; return 1; }
     unit_run "$U_BTS" osmo-bts-virtual -c "$ETC/osmo-bts-virtual-gprs.cfg"
 }

@@ -52,9 +52,9 @@ alias banc-status='MODE=dsp OSMO_TRX=1 bash /opt/GSM/c54x_exe/run.sh --status'
 alias banc-logs='MODE=dsp bash /opt/GSM/c54x_exe/run.sh --logs'
 # Bench numbering: c123 = TRX (instance 1, TS0), c123-1 = layer1 (the mobile, instance 2),
 # c123-2 = trx2 (phone 2 of the TRX, TS1, instance 3), c123-3 = rssi (instance 4, banc-rssi).
-alias c123='/usr/bin/python3 /opt/GSM/osmo-operator/tools/osmo-c123-gtk.py --instance 1'
-alias c123-1='/usr/bin/python3 /opt/GSM/osmo-operator/tools/osmo-c123-gtk.py --instance 2'
-alias c123-2='/usr/bin/python3 /opt/GSM/osmo-operator/tools/osmo-c123-gtk.py --instance 3'
-alias c123-3='/usr/bin/python3 /opt/GSM/osmo-operator/tools/osmo-c123-gtk.py --instance 4'
-alias c123-mobile='/usr/bin/python3 /opt/GSM/osmo-operator/tools/osmo-c123-gtk.py'   # the first live instance that is not a TRX
-alias c123-tous='/usr/bin/python3 /opt/GSM/osmo-operator/tools/osmo-c123-gtk.py --toutes 1,2,3,4'   # + those appearing later
+alias c123='/usr/bin/python3 /opt/GSM/osmo-gtk/tools/osmo-c123-gtk.py --instance 1'
+alias c123-1='/usr/bin/python3 /opt/GSM/osmo-gtk/tools/osmo-c123-gtk.py --instance 2'
+alias c123-2='/usr/bin/python3 /opt/GSM/osmo-gtk/tools/osmo-c123-gtk.py --instance 3'
+alias c123-3='/usr/bin/python3 /opt/GSM/osmo-gtk/tools/osmo-c123-gtk.py --instance 4'
+alias c123-mobile='/usr/bin/python3 /opt/GSM/osmo-gtk/tools/osmo-c123-gtk.py'   # the first live instance that is not a TRX
+alias c123-tous='/usr/bin/python3 /opt/GSM/osmo-gtk/tools/osmo-c123-gtk.py --toutes 1,2,3,4'   # + those appearing later

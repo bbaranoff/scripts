@@ -44,8 +44,10 @@
 # -----------------------------------------------------------------------------
 set -uo pipefail
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CFG_SRC="$HERE/configs/gprs"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# [2026-12-06] the GPRS templates are in the operator repository
+OPERATOR_ROOT="${OPERATOR_ROOT:-$(d="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)/operator"; [ -d "$d/configs" ] && echo "$d" || echo "${GSM_ROOT:-/opt/GSM}/operator")}"
+CFG_SRC="$OPERATOR_ROOT/configs/gprs"
 ETC="${OSMOCOM_CFG:-/etc/osmocom}"
 BB="${OSMOCOM_BB:-/opt/GSM/osmocom-bb}"
 C54X="${C54X_DIR:-/opt/GSM/c54x_exe}"

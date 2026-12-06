@@ -24,7 +24,8 @@ set -u
 RUNDIR="${RUNDIR:-/dev/shm/magnetite}"
 QEMU="${QEMU:-/opt/GSM/qosmo/build/qemu-system-arm}"
 FLASH_SRC="${FLASH:-/opt/GSM/firmware/magnetite/c139-flash.img}"
-HERE="$(cd "$(dirname "$0")/.." && pwd)"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+GTK="${OSMO_GTK_ROOT:-${GSM_ROOT:-/opt/GSM}/osmo-gtk}"   # [2026-12-06] the C123 window: osmo-gtk repository
 cmd="${1:-start}"
 
 vivant() { [ -f "$RUNDIR/qemu.pid" ] && kill -0 "$(cat "$RUNDIR/qemu.pid")" 2>/dev/null; }
@@ -68,7 +69,7 @@ start)
         echo $! > "$RUNDIR/rvinterf.pid"
     fi
     echo "qemu pid $(cat "$RUNDIR/qemu.pid")  UART modem (RVTMUX) $(cat "$RUNDIR/modem.pty")  IrDA $(cat "$RUNDIR/irda.pty")"
-    echo "journal : $RUNDIR/qemu.log ; ecran : /usr/bin/python3 $HERE/tools/osmo-c123-gtk.py --modele c139"
+    echo "journal : $RUNDIR/qemu.log ; ecran : /usr/bin/python3 $GTK/tools/osmo-c123-gtk.py --modele c139"
     ;;
 stop)
     vivant && kill "$(cat "$RUNDIR/qemu.pid")" && echo "arrete"
@@ -92,7 +93,7 @@ log)
 gtk)
     # explicit --lcd/--keys: without them the window takes the first live non-TRX instance
     # (rssi, instance 4) and shows its screen instead of Magnetite.
-    exec /usr/bin/python3 "$HERE/tools/osmo-c123-gtk.py" --modele c139 \
+    exec /usr/bin/python3 "$GTK/tools/osmo-c123-gtk.py" --modele c139 \
         --lcd "${CALYPSO_LCD_SHM:-/dev/shm/calypso_lcd}" --keys "${CALYPSO_KEYS_SOCK:-/tmp/calypso_keys.sock}" "${@:2}"
     ;;
 *)

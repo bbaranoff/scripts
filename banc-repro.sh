@@ -20,7 +20,9 @@
 # -----------------------------------------------------------------------------
 set -uo pipefail
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# [2026-12-06] this script lives in the scripts repository; the bench is osmo-operator
+HERE="${OSMO_OPERATOR_ROOT:-$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && [ -x osmo-operator/start-native.sh ] && pwd)/osmo-operator}"
+[ -x "$HERE/start-native.sh" ] || HERE="${GSM_ROOT:-/opt/GSM}/osmo-operator"
 CALLS=3
 DEST=600
 RESTART=1
